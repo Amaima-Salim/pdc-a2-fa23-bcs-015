@@ -1,0 +1,4 @@
+app/model/
+out/
+*.pt
+__pycache__/
