@@ -48,7 +48,7 @@ def find_inputs():
     """Locate the Food-101 folder, model.pt and the batch CSV without listing 101k images."""
     food = ckpt = batch = None
     for root, dirs, files in os.walk(INPUT):
-        if "meta" in dirs and "images" in dirs:
+        if "meta" in dirs and "images" in dirs and (Path(root) / "meta" / "classes.txt").is_file():
             food = food or Path(root)
             dirs.remove("images")
         elif "images" in dirs:
@@ -98,7 +98,7 @@ class Net(nn.Module):
 
     def forward(self, x):
         with torch.autocast("cuda", enabled=torch.cuda.is_available()):
-            return self.m(x)
+            return self.m(x).float()
 
 
 def build(n, device, gpus, pretrained, state=None):
